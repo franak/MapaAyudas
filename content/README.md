@@ -12,6 +12,15 @@ Los artículos son archivos Markdown en `content/blog/`. El script `scripts/buil
 
 Para previsualizar borradores: `npm run build:blog -- --drafts` (no los publiques con ese comando).
 
+## Recurso descargable (lead magnet)
+
+El checklist para comunidades se pide en `/guia-comunidades/` (también desde la home y al final de cada artículo). Flujo: formulario con consentimiento RGPD → email con enlace personal → al abrirlo se confirma el email y se descarga el PDF (válido 30 días).
+
+- El texto está en `content/recursos/guia-checklist-comunidades.html`. Genera el PDF con `npm run build:recurso` (necesita Chrome o Edge) y versiona `private/recursos/*.pdf`. El PDF **no** está en `public/`: solo se sirve con token.
+- Los leads se guardan en `data/leads.json` (no se versiona; contiene emails, haz copia de seguridad). Cada registro lleva el consentimiento, si aceptó novedades (`marketing`), si confirmó y cuántas descargas hizo.
+- Para añadir otro recurso: crea su HTML en `content/recursos/`, regístralo en `RECURSOS` de `src/leadService.js` y haz otra página de captación.
+- Revisa el PDF cada vez que cambien plazos o importes (ahora incluye la deducción del IRPF).
+
 ## Radar de contenido
 
 `content/radar.yml` es la lista de temas por escribir, con su prioridad, estado y fuentes oficiales. Incluye el benchmark del sector (qué funciona a otros). `content/rendimiento.yml` recoge las métricas de tus artículos.
