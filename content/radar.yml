@@ -41,11 +41,15 @@ temas:
     keyword: ayudas rehabilitación edificios madrid
     intencion: informacional
     prioridad: 1
-    estado: verificando
+    estado: redactando
+    revisar: 2027-02-15
+    articulo: ayudas-rehabilitacion-edificios-madrid-guia
     fuentes:
       - https://sede.madrid.es/UnidadesDescentralizadas/ViviendaWeb/PLANREHABILITAMADRID2026/Ficheros/GuiaRapidaPlanRehabilita2026.pdf
+      - https://www.bocm.es/boletin/CM_Orden_BOCM/2026/06/02/BOCM-20260602-59.PDF
+      - "BDNS 908939 (texto completo de la convocatoria Plan Rehabilita Madrid 2026)"
       - https://www.boe.es/eli/es/rd/2026/04/22/326
-    notas: Plan Rehabilita Madrid 2026 cerró el 30/09/2026; confirmar en BOCM si hay convocatoria nueva antes de publicar cifras.
+    notas: Borrador 2026-11-30. Plan Rehabilita Madrid 2026 cerró el 30/09/2026 (extracto BOCM 02/06/2026, 50 M€ en 2027-2028). Pendiente, porcentajes y topes por línea y zona (apartado 22 y Anexo, BDNS 908939) y convocatoria de la Comunidad de Madrid del Plan Estatal 2026-2030. Revisar en febrero de 2027 por si sale Rehabilita 2027 o la convocatoria autonómica.
     tags: [madrid, rehabilitacion]
 
   - id: comunidad-propietarios-pasos-subvencion
