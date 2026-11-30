@@ -5,10 +5,10 @@
 
 const nodemailer = require('nodemailer');
 
-const SMTP_HOST = process.env.SMTP_HOST || 'lin114.loading.es';
+const SMTP_HOST = process.env.SMTP_HOST;
 const SMTP_PORT = parseInt(process.env.SMTP_PORT || '465', 10);
-const SMTP_USER = process.env.SMTP_USER || 'contacto@isamart.es';
-const SMTP_PASS = process.env.SMTP_PASS || 'Te@541bt0';
+const SMTP_USER = process.env.SMTP_USER;
+const SMTP_PASS = process.env.SMTP_PASS;
 const FROM_NAME = process.env.EMAIL_FROM_NAME || 'Mapa de Ayudas · ISAMART';
 const FROM_ADDR = SMTP_USER;
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admon@isamart.es';
