@@ -7,7 +7,7 @@ const nodemailer = require('nodemailer');
 
 const SMTP_HOST = process.env.SMTP_HOST;
 const SMTP_PORT = parseInt(process.env.SMTP_PORT || '465', 10);
-const SMTP_USER = process.env.SMTP_USER;
+const SMTP_USER = process.env.SMTP_USER || 'contacto@isamart.es';
 const SMTP_PASS = process.env.SMTP_PASS;
 const FROM_NAME = process.env.EMAIL_FROM_NAME || 'Mapa de Ayudas · ISAMART';
 const FROM_ADDR = SMTP_USER;
@@ -323,8 +323,57 @@ async function sendInfoRequestAck(contact, convTitulo) {
   console.log(`[email] Info-request ack sent to ${contact.email}`);
 }
 
+// ─── 5. Lead magnet: enlace de descarga (confirma el email al abrirlo) ───
+async function sendLeadMagnetEmail(lead, titulo, downloadUrl, diasValidez) {
+  const t = createTransporter();
+  const nombre = lead.nombre ? `, ${esc(lead.nombre)}` : '';
+  const body = `
+    <h2 style="margin:0 0 14px;font-size:18px;font-weight:700;color:#2c3e50;">
+      Tu guía está lista${nombre}
+    </h2>
+    <p style="margin:0 0 10px;font-size:14px;color:#555;line-height:1.65;">
+      Has pedido <strong>${esc(titulo)}</strong>. Pulsa el botón para descargarla.
+      Al abrir el enlace confirmas que este es tu correo.
+    </p>
+    ${btn(downloadUrl, 'Descargar la guía →')}
+    <p style="margin:20px 0 0;font-size:12px;color:#95a5a6;line-height:1.5;">
+      Si el botón no funciona, copia y pega este enlace en tu navegador:<br>
+      <a href="${downloadUrl}" style="color:#e67e22;word-break:break-all;">${downloadUrl}</a>
+    </p>
+    <p style="margin:12px 0 0;font-size:12px;color:#95a5a6;">
+      El enlace es personal y funciona durante ${diasValidez} días. Si no has pedido esta guía, ignora este mensaje.
+    </p>`;
+
+  await t.sendMail({
+    from: `"${FROM_NAME}" <${FROM_ADDR}>`,
+    to: lead.email,
+    subject: `Tu guía: ${titulo}`,
+    html: buildHtml('Tu guía de ISAMART', body),
+  });
+  console.log('[email] Enlace de descarga enviado');
+}
+
+// ─── 6. Aviso interno de nuevo lead (sin enlace ni token) ─────────
+async function sendLeadAdminAlert(lead, titulo) {
+  const t = createTransporter();
+  const body = `
+    <h2 style="margin:0 0 14px;font-size:17px;color:#2c3e50;">Nuevo lead de recurso descargable</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <tr><td style="padding:7px 10px;color:#7f8c8d;width:120px;border:1px solid #ecf0f1;">Recurso</td><td style="padding:7px 10px;border:1px solid #ecf0f1;">${esc(titulo)}</td></tr>
+      <tr style="background:#f8f9fa;"><td style="padding:7px 10px;color:#7f8c8d;border:1px solid #ecf0f1;">Nombre</td><td style="padding:7px 10px;border:1px solid #ecf0f1;">${esc(lead.nombre) || '—'}</td></tr>
+      <tr><td style="padding:7px 10px;color:#7f8c8d;border:1px solid #ecf0f1;">Email</td><td style="padding:7px 10px;border:1px solid #ecf0f1;">${esc(lead.email)}</td></tr>
+      <tr style="background:#f8f9fa;"><td style="padding:7px 10px;color:#7f8c8d;border:1px solid #ecf0f1;">Acepta novedades</td><td style="padding:7px 10px;border:1px solid #ecf0f1;">${lead.marketing ? 'Sí' : 'No'}</td></tr>
+    </table>`;
+  await t.sendMail({
+    from: `"${FROM_NAME}" <${FROM_ADDR}>`,
+    to: ADMIN_EMAIL,
+    subject: `[Lead] ${titulo}`,
+    html: buildHtml('Nuevo lead', body),
+  });
+}
+
 // ─── Helper (HTML entity escaping for email templates) ────────────
 function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-module.exports = { sendWelcomeEmail, sendNewSubscriberAlert, sendUpdateAlert, sendInfoRequestToAdmin, sendInfoRequestAck, ADMIN_EMAIL };
+module.exports = { sendWelcomeEmail, sendNewSubscriberAlert, sendUpdateAlert, sendInfoRequestToAdmin, sendInfoRequestAck, sendLeadMagnetEmail, sendLeadAdminAlert, ADMIN_EMAIL };
 

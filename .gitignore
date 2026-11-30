@@ -4,5 +4,8 @@ node_modules/
 .vscode/sftp.json
 dist/
 data/subscriptions.json
+data/leads.json
 data/sync-state.json
 data/mapa-ayudas-vigente.xlsx
+public/recursos/GuiaRapidaPlanRehabilita2026.pdf
+public/recursos/PreguntasFrecuentesPlanRehabilita2026.pdf

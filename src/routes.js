@@ -11,7 +11,8 @@ const { sync: syncPlanRec, getCachedData: getPlanRecData, getState: getPlanRecSt
 const { fetchFeed: fetchBdns, getCachedData: getBdnsData, getState: getBdnsState } = require('./bdnsService');
 const { fetchOpen: fetchBdnsApi, getCachedData: getBdnsApiData, getState: getBdnsApiState } = require('./bdnsApiService');
 const { add: addSubscriber, confirm: confirmSubscriber } = require('./subscriptionService');
-const { sendWelcomeEmail, sendNewSubscriberAlert, sendInfoRequestToAdmin, sendInfoRequestAck } = require('./emailService');
+const { sendWelcomeEmail, sendNewSubscriberAlert, sendInfoRequestToAdmin, sendInfoRequestAck, sendLeadMagnetEmail, sendLeadAdminAlert } = require('./emailService');
+const { RECURSOS, TOKEN_DIAS, add: addLead } = require('./leadService');
 
 const router = express.Router();
 
@@ -506,6 +507,53 @@ router.post('/info-request', async (req, res, next) => {
     );
 
     res.json({ ok: true, message: 'Solicitud recibida correctamente.' });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ─────────────────────────────────────────────────────────────────
+// POST /excel/lead-magnet  →  pide un recurso descargable (guía/checklist)
+// Body: { email, nombre?, recurso, aceptaRGPD: true, marketing?: boolean, web? (honeypot) }
+// Envía por email un enlace personal; al abrirlo se confirma el email y se descarga el PDF.
+// ─────────────────────────────────────────────────────────────────
+const leadHits = new Map();
+function leadLimitado(req) {
+  const ip = String(req.get('x-forwarded-for') || req.ip || '').split(',')[0].trim();
+  const ahora = Date.now();
+  const hits = (leadHits.get(ip) || []).filter((t) => ahora - t < 3600000);
+  if (hits.length >= 5) { leadHits.set(ip, hits); return true; }
+  hits.push(ahora);
+  leadHits.set(ip, hits);
+  return false;
+}
+
+router.post('/lead-magnet', async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    const respuestaOk = { ok: true, message: 'Te hemos enviado la guía por email. Revisa tu bandeja de entrada (y el spam).' };
+    if (b.web) return res.json(respuestaOk); // honeypot: los bots rellenan este campo oculto
+    if (leadLimitado(req)) return res.status(429).json({ error: 'Demasiadas solicitudes. Inténtalo más tarde.' });
+
+    const r = addLead({
+      email: b.email, nombre: b.nombre, recurso: b.recurso,
+      aceptaRGPD: b.aceptaRGPD === true, marketing: b.marketing === true,
+    });
+    if (!r.ok) return res.status(400).json({ error: r.message });
+
+    const meta = RECURSOS[b.recurso];
+    const baseUrl = process.env.URL_HOME || `${req.protocol}://${req.get('host')}`;
+    const url = `${baseUrl}/descargar/${b.recurso}?token=${r.record.token}`;
+    try {
+      await sendLeadMagnetEmail(r.record, meta.titulo, url, TOKEN_DIAS);
+    } catch (e) {
+      console.error('[email] Error enviando recurso:', e.message);
+      return res.status(502).json({ error: 'No hemos podido enviar el correo. Inténtalo de nuevo en unos minutos.' });
+    }
+    if (!r.repetido) {
+      sendLeadAdminAlert(r.record, meta.titulo).catch((e) => console.error('[email] Error avisando de lead:', e.message));
+    }
+    res.json(respuestaOk);
   } catch (err) {
     next(err);
   }
