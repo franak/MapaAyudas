@@ -178,6 +178,16 @@ ${FOOTER}
 const abs = (u) => (/^https?:\/\//.test(u) ? u : SITE + (u.startsWith('/') ? u : '/' + u));
 const ORG = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'ISAMART', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/recursos/IsamartLargoTexto.png` } };
 
+// Caja del recurso descargable (lead magnet), al final de cada artículo
+const MAGNET_BOX = `<aside class="magnet-box" aria-label="Guía gratuita">
+        <img src="/recursos/blog/guia-checklist-comunidades-thumb.jpg" alt="" width="600" height="315" loading="lazy" decoding="async" />
+        <div>
+          <h2>Checklist gratis para comunidades de propietarios</h2>
+          <p>Los pasos, la documentación y los errores a evitar antes de pedir una ayuda para rehabilitar tu edificio.</p>
+          <a class="btn btn-primary" href="/guia-comunidades/">Descargar la guía</a>
+        </div>
+      </aside>`;
+
 function card(p) {
   return `<article class="post-card">
         <a class="post-thumb" href="/blog/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${p.thumb}" alt="" width="600" height="315" loading="lazy" decoding="async" /></a>
@@ -222,6 +232,7 @@ function articlePage(p, all) {
       <div class="post-content">
 ${html}
       </div>
+      ${MAGNET_BOX}
       <aside class="post-cta" aria-label="Solicitar información">
         <h2>¿Quieres saber qué ayudas te corresponden?</h2>
         <p>En ISAMART, como agente rehabilitador, analizamos tu caso y te acompañamos en toda la tramitación.</p>

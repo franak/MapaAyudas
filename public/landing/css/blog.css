@@ -17,6 +17,40 @@
 .blog-latest .post-card h2 { text-align: left; font-size: 1.25rem; margin: 0 0 10px; }
 .blog-latest-more { text-align: center; margin: 32px 0 0; }
 
+/* Recurso descargable (lead magnet) */
+.magnet { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
+.magnet-kicker { color: var(--brand-hover); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin: 0 0 8px; }
+.magnet-info h1, .magnet-info .lead { text-align: left; margin-left: 0; }
+.magnet-cover { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); margin: 0 0 24px; }
+.magnet-info h2 { font-family: var(--font-heading); font-size: 1.3rem; margin: 0 0 12px; }
+.magnet-list { padding-left: 20px; color: var(--fg-light); line-height: 1.7; }
+.magnet-form-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; position: sticky; top: 90px; }
+.magnet-form-box h2 { font-family: var(--font-heading); font-size: 1.4rem; margin: 0 0 16px; }
+.magnet-form-box label { display: block; font-weight: 600; font-size: .9rem; margin: 14px 0 6px; }
+.magnet-form-box input[type="text"], .magnet-form-box input[type="email"] { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+.magnet-form-box .check-row { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; }
+.magnet-form-box .check-row input { margin-top: 4px; flex: none; }
+.magnet-form-box .check-row label { margin: 0; font-weight: 400; font-size: .85rem; color: var(--fg-light); }
+.magnet-form-box .btn { width: 100%; margin-top: 20px; }
+.magnet-form-box .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+.form-msg { margin: 12px 0 0; font-size: .92rem; min-height: 1.2em; }
+.form-msg.ok { color: #1f7a4a; }
+.form-msg.error { color: var(--brand-dark); }
+.magnet-small { color: var(--muted); font-size: .78rem; margin: 14px 0 0; line-height: 1.5; }
+.magnet-notice { background: #fff8f1; border-left: 4px solid var(--brand); padding: 10px 14px; margin: 0 0 16px; font-size: .9rem; }
+
+.magnet-box { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--brand); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin: 40px 0; }
+.magnet-box img { width: 100%; height: auto; border-radius: 8px; display: block; }
+.magnet-box h2 { font-family: var(--font-heading); font-size: 1.3rem; margin: 0 0 6px; text-align: left; }
+.magnet-box p { color: var(--fg-light); margin: 0 0 12px; text-align: left; }
+.magnet-section .magnet-box { margin: 0 auto; max-width: 900px; }
+
+@media (max-width: 820px) {
+  .magnet { grid-template-columns: 1fr; gap: 28px; }
+  .magnet-form-box { position: static; }
+  .magnet-box { grid-template-columns: 1fr; }
+}
+
 .breadcrumbs { font-size: .875rem; color: var(--muted); margin-bottom: 20px; }
 .breadcrumbs a { color: var(--accent); text-decoration: none; }
 .breadcrumbs a:hover { text-decoration: underline; }
