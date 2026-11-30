@@ -6,6 +6,8 @@ const { sync, startPeriodicCheck } = require('./syncService');
 const { sync: syncPlanRec, startPeriodicCheck: startPlanRecCheck } = require('./scrapePlanRecuperacionService');
 const bdnsService = require('./bdnsService');
 const { confirm: confirmSubscriber } = require('./subscriptionService');
+const { consumir: consumirLead } = require('./leadService');
+const fs = require('fs');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -32,6 +34,16 @@ app.get('/confirm', (req, res) => {
   res.redirect(`/confirm.html?status=${status}`);
 });
 
+
+// ── Descarga de recursos (lead magnets): requiere el token personal enviado por email ──
+app.get('/descargar/:recurso', (req, res) => {
+  const r = consumirLead(req.params.recurso, req.query.token);
+  if (!r.ok || !fs.existsSync(r.recurso.archivo)) {
+    return res.redirect('/guia-comunidades/?enlace=invalido');
+  }
+  res.setHeader('X-Robots-Tag', 'noindex');
+  res.download(r.recurso.archivo, r.recurso.nombreDescarga);
+});
 
 // ── Redirección 301 de la antigua URL con guion (estaba indexada como canonical) ──
 app.get(/^\/mapa-ayudas(\/.*)?$/, (_req, res) => res.redirect(301, '/mapaayudas/'));
