@@ -6,7 +6,7 @@ updated: 2026-12-02
 tags: [comunidades, rehabilitacion]
 keyword: "subvención rehabilitación comunidad de propietarios"
 imageAlt: "Pasos para que una comunidad de propietarios pida una subvención de rehabilitación"
-draft: true
+draft: false
 ---
 
 Una comunidad de propietarios puede pedir una subvención de rehabilitación en su propio nombre. Para hacerlo bien necesita cinco cosas: un **acuerdo de junta** con la mayoría correcta, una **persona que la represente**, el **NIF de la comunidad**, la **documentación técnica** de la obra (proyecto o memoria, y el informe del estado del edificio) y **presupuestos** comparables.
@@ -25,13 +25,13 @@ En la práctica, la comunidad necesita su propio **NIF**. Su letra es la **H**, 
 
 La mayoría depende del tipo de obra. La [Ley de Propiedad Horizontal](https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906) (LPH) fija estas reglas:
 
-| Tipo de obra | Mayoría | Artículo LPH |
-| --- | --- | --- |
-| Eficiencia energética acreditable con certificado, renovables de uso común y **pedir ayudas o financiación** para ellas | Mayoría simple de propietarios y de cuotas | 17.2, párrafo tercero |
-| Accesibilidad y ascensor | Mayoría de propietarios que represente la mayoría de cuotas | 17.2, párrafo primero |
-| Instalación de renovables (incluidas aerotermia y geotermia) e infraestructuras para nuevos suministros energéticos colectivos | Un tercio de propietarios y un tercio de cuotas | 17.1 |
-| Otros equipos de eficiencia energética o hídrica no incluidos en el 17.1 | Tres quintas partes de propietarios y de cuotas | 17.3 |
-| Conservación necesaria y accesibilidad obligatoria | Sin votación previa: la junta solo reparte la derrama | 10.1 y 10.2 |
+| Tipo de obra                                                                                                                   | Mayoría                                                     | Artículo LPH          |
+| ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- | --------------------- |
+| Eficiencia energética acreditable con certificado, renovables de uso común y **pedir ayudas o financiación** para ellas        | Mayoría simple de propietarios y de cuotas                  | 17.2, párrafo tercero |
+| Accesibilidad y ascensor                                                                                                       | Mayoría de propietarios que represente la mayoría de cuotas | 17.2, párrafo primero |
+| Instalación de renovables (incluidas aerotermia y geotermia) e infraestructuras para nuevos suministros energéticos colectivos | Un tercio de propietarios y un tercio de cuotas             | 17.1                  |
+| Otros equipos de eficiencia energética o hídrica no incluidos en el 17.1                                                       | Tres quintas partes de propietarios y de cuotas             | 17.3                  |
+| Conservación necesaria y accesibilidad obligatoria                                                                             | Sin votación previa: la junta solo reparte la derrama       | 10.1 y 10.2           |
 
 La mayoría simple para eficiencia energética tiene un límite. Solo vale si lo que se cobra cada año a cada propietario, **una vez descontadas las ayudas** y aplicada la financiación, no supera **doce mensualidades** ordinarias de gastos comunes. Si se cumple, el propietario que vote en contra también paga.
 
@@ -85,7 +85,7 @@ Además, el importe íntegro de la ayuda debe destinarse a pagar la obra (artíc
 
 La comunidad debe estar **al corriente con Hacienda y con la Seguridad Social**, y no tener reintegros de subvenciones pendientes. Son requisitos generales del [artículo 13 de la Ley General de Subvenciones](https://www.boe.es/buscar/act.php?id=BOE-A-2003-20977).
 
-Después, todo depende de la convocatoria. En el Plan Estatal, las ayudas se piden mediante **convocatoria pública de cada comunidad autónoma** (artículo 100 del Real Decreto 326/2026). Mientras tu comunidad autónoma no la publique, no se pueden solicitar. En la Comunidad de Madrid no hemos localizado todavía esa convocatoria [PENDIENTE DE VERIFICAR]. Los porcentajes, los topes por vivienda y los plazos de cada línea dependen de esa convocatoria y del propio real decreto: no los des por hechos hasta leerla.
+Después, todo depende de la convocatoria. En el Plan Estatal, las ayudas se piden mediante **convocatoria pública de cada comunidad autónoma** (artículo 100 del Real Decreto 326/2026). Mientras tu comunidad autónoma no la publique, no se pueden solicitar. A 2 de diciembre de 2026 no consta publicada en el BOCM la convocatoria de la Comunidad de Madrid para estas ayudas. La actualizaremos cuando salga. Los porcentajes, los topes por vivienda y los plazos de cada línea dependen de esa convocatoria y del propio real decreto: no los des por hechos hasta leerla.
 
 Algunas convocatorias, como la municipal de Madrid de 2026 según su [guía oficial](https://sede.madrid.es/UnidadesDescentralizadas/ViviendaWeb/PLANREHABILITAMADRID2026/Ficheros/GuiaRapidaPlanRehabilita2026.pdf), se resolvían por **orden de presentación de solicitudes completas**. Llegar pronto y con todo en regla marca la diferencia.
 

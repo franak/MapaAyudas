@@ -57,7 +57,7 @@ temas:
     keyword: subvención rehabilitación comunidad de propietarios
     intencion: informacional
     prioridad: 1
-    estado: redactando
+    estado: publicado
     revisar: 2027-03-01
     articulo: comunidad-propietarios-pasos-subvencion
     fuentes:
@@ -66,7 +66,7 @@ temas:
       - https://www.boe.es/buscar/act.php?id=BOE-A-2003-20977
       - https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580
       - https://www.boe.es/buscar/act.php?id=BOE-A-2017-12902
-    notas: Borrador 2026-12-02. Verificado en BOE consolidado, LPH arts. 10, 13, 17 y 19 (art. 10 vigente desde 23/10/2026, art. 17 desde 22/03/2026); RD 326/2026 arts. 10, 96, 97 y 100; LGS arts. 11, 13 y 31.3; Orden EHA/451/2008 (NIF letra H); LCSP art. 118 (40.000 euros). Sin cifras de ayuda; pendiente la convocatoria de la Comunidad de Madrid del Plan Estatal. Revisar si cambia la LPH o sale la convocatoria autonómica.
+    notas: Publicado 2026-12-02. Verificado en BOE consolidado, LPH arts. 10, 13, 17 y 19 (art. 10 vigente desde 23/10/2026, art. 17 desde 22/03/2026); RD 326/2026 arts. 10, 96, 97 y 100; LGS arts. 11, 13 y 31.3; Orden EHA/451/2008 (NIF letra H); LCSP art. 118 (40.000 euros). Sin cifras de ayuda; pendiente la convocatoria de la Comunidad de Madrid del Plan Estatal. Revisar si cambia la LPH o sale la convocatoria autonómica.
     tags: [comunidades, rehabilitacion]
 
   - id: iee-informe-evaluacion-edificio-madrid
