@@ -38,8 +38,13 @@
   <!-- blog:start -->
   <url>
     <loc>https://isamart.es/blog/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://isamart.es/blog/comunidad-propietarios-pasos-subvencion/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://isamart.es/blog/deduccion-irpf-eficiencia-energetica-2026/</loc>
