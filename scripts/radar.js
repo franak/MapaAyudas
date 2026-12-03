@@ -106,23 +106,60 @@ function fila(t) {
   return `  P${t.prioridad}  ${t.estado.padEnd(11)} ${t.id.padEnd(34)} ${t.keyword}${extra ? '  [' + extra + ']' : ''}`;
 }
 
+// Leads confirmados por artículo de origen (data/leads.json, campo origen). Solo cuenta correos confirmados.
+function leadsPorOrigen() {
+  const file = path.join(ROOT, 'data', 'leads.json');
+  const out = {};
+  if (!fs.existsSync(file)) return out;
+  fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).forEach((l) => {
+    try {
+      const r = JSON.parse(l);
+      if (r.confirmado && r.origen) out[r.origen] = (out[r.origen] || 0) + 1;
+    } catch { /* línea corrupta: se ignora */ }
+  });
+  return out;
+}
+
 // Compara el rendimiento propio (content/rendimiento.yml, datos de Search Console y GA4)
 // y propone qué ideas se parecen más a lo que mejor funciona (mismas etiquetas e intención).
 function rendimiento(temas) {
   const file = path.join(ROOT, 'content', 'rendimiento.yml');
   const datos = (fs.existsSync(file) && (yaml.load(fs.readFileSync(file, 'utf8'), { schema: yaml.JSON_SCHEMA }) || {}).articulos) || [];
-  if (!datos.length) {
-    console.log('Sin datos en content/rendimiento.yml: añade impresiones, clics y leads por artículo (Search Console + GA4) y vuelve a ejecutar.');
+  const web = leadsPorOrigen();
+  if (!datos.length && !Object.keys(web).length) {
+    console.log('Sin datos: importa el CSV de Search Console con "npm run rendimiento -- <csv> <AAAA-MM>" (o rellena content/rendimiento.yml) y vuelve a ejecutar.');
     return;
   }
   const porSlug = {};
   temas.forEach((t) => { if (t.articulo) porSlug[t.articulo] = t; });
-  const ranking = datos
-    .map((d) => ({ ...d, ctr: d.impresiones ? d.clics / d.impresiones : 0, conv: d.clics ? (d.leads || 0) / d.clics : 0 }))
-    .sort((a, b) => (b.leads || 0) - (a.leads || 0) || b.clics - a.clics);
+
+  // Un artículo puede tener varias filas (una por mes): se suman; la posición se pondera por impresiones.
+  const agg = {};
+  const get = (slug) => (agg[slug] = agg[slug] || { articulo: slug, impresiones: 0, clics: 0, posSuma: 0, leadsManual: null });
+  datos.forEach((d) => {
+    const a = get(d.articulo);
+    a.impresiones += d.impresiones || 0;
+    a.clics += d.clics || 0;
+    a.posSuma += (d.posicion || 0) * (d.impresiones || 0);
+    if (d.leads != null) a.leadsManual = (a.leadsManual || 0) + d.leads;
+  });
+  Object.keys(web).forEach(get);
+
+  // Leads: los confirmados en data/leads.json por artículo de origen (fiable, no depende de cookies);
+  // si no hay, los anotados a mano (GA4).
+  const ranking = Object.values(agg)
+    .map((a) => {
+      const leads = web[a.articulo] != null ? web[a.articulo] : (a.leadsManual || 0);
+      return {
+        ...a, leads,
+        posicion: a.impresiones ? a.posSuma / a.impresiones : 0,
+        ctr: a.impresiones ? a.clics / a.impresiones : 0,
+      };
+    })
+    .sort((a, b) => b.leads - a.leads || b.clics - a.clics);
 
   console.log('Tus publicaciones, de mejor a peor rendimiento\n');
-  ranking.forEach((d, i) => console.log(`  ${i + 1}. ${d.articulo.padEnd(40)} leads ${d.leads || 0} · clics ${d.clics} · CTR ${(d.ctr * 100).toFixed(1)} % · pos. ${d.posicion || '-'}`));
+  ranking.forEach((d, i) => console.log(`  ${i + 1}. ${d.articulo.padEnd(40)} leads ${d.leads} · clics ${d.clics} · CTR ${(d.ctr * 100).toFixed(1)} % · pos. ${d.posicion ? d.posicion.toFixed(1) : '-'}`));
 
   const top = ranking.slice(0, 3).map((d) => porSlug[d.articulo]).filter(Boolean);
   const etiquetas = new Set(top.flatMap((t) => t.tags || []));
