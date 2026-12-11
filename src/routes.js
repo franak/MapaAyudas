@@ -537,7 +537,7 @@ router.post('/lead-magnet', async (req, res, next) => {
 
     const r = addLead({
       email: b.email, nombre: b.nombre, recurso: b.recurso,
-      aceptaRGPD: b.aceptaRGPD === true, marketing: b.marketing === true,
+      aceptaRGPD: b.aceptaRGPD === true, marketing: b.marketing === true, origen: b.origen,
     });
     if (!r.ok) return res.status(400).json({ error: r.message });
 

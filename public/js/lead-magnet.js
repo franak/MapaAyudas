@@ -39,6 +39,7 @@
         recurso: f.recurso.value,
         aceptaRGPD: f.aceptaRGPD.checked,
         marketing: f.marketing.checked,
+        origen: origen,
         web: f.web.value
       })
     })
@@ -52,6 +53,7 @@
           window.isamartAnalytics.track('generate_lead', {
             form_id: 'lead_magnet',
             recurso: f.recurso.value,
+            origen: origen || 'directo',
             suscripcion: f.marketing.checked
           });
         }

@@ -1,5 +1,7 @@
-# Rendimiento de los artículos publicados. Se rellena a mano cada mes con
-# Google Search Console (impresiones, clics, posición) y GA4 (eventos generate_lead).
+# Rendimiento de los artículos publicados. Se rellena cada mes importando el CSV de
+# "Páginas" de Google Search Console: npm run rendimiento -- <Páginas.csv> <AAAA-MM>
+# Los leads se cuentan solos desde data/leads.json (campo origen); "leads" aquí es opcional
+# y solo se usa si no hay leads registrados para ese artículo.
 # Lo lee scripts/radar.js con: npm run radar -- --rendimiento
 # Formato de cada entrada:
 #   - articulo: slug-del-articulo

@@ -33,7 +33,13 @@ El checklist para comunidades se pide en `/guia-comunidades/` (también desde la
 | `npm run radar -- --rendimiento` | Ordena tus artículos por leads y propone ideas parecidas a las mejores |
 | `npm run radar -- --check` | Valida el radar (también avisa de artículos a revisar) |
 
-Flujo: elige un tema → pasa a `verificando` y rellena `fuentes` oficiales → `redactando` → publica el `.md` y pasa el tema a `publicado` con `articulo` y fecha `revisar`. Cada mes, copia a `rendimiento.yml` las impresiones, clics y leads de Search Console y GA4.
+Flujo: elige un tema → pasa a `verificando` y rellena `fuentes` oficiales → `redactando` → publica el `.md` y pasa el tema a `publicado` con `articulo` y fecha `revisar`.
+
+### Medir qué artículos funcionan
+
+- **Leads por artículo (automático):** el botón de la guía al final de cada artículo enlaza a `/guia-comunidades/?origen=<slug>`, y cada lead guarda ese `origen` en `data/leads.json`. `npm run radar -- --rendimiento` cuenta los leads **confirmados** por artículo (no depende de cookies). Ese archivo vive en el servidor: para verlo en local, cópialo a `data/leads.json`. Tras cambiar el motor, ejecuta `npm run build:blog` para que los artículos ya publicados lleven el parámetro.
+- **Búsqueda (una vez al mes):** en Search Console → Rendimiento → filtra el mes completo → pestaña *Páginas* → Exportar CSV. Luego `npm run rendimiento -- <Páginas.csv> <AAAA-MM>` (por ejemplo `2026-12`) añade impresiones, clics y posición de las URLs `/blog/<slug>/` a `rendimiento.yml`. Repetir el mismo mes lo actualiza, no lo duplica.
+- Después, `npm run radar -- --rendimiento` ordena tus artículos por leads y propone las ideas del radar más parecidas a los mejores.
 
 ## Frontmatter
 

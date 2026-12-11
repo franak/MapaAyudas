@@ -6,7 +6,7 @@
  *        → al abrir el enlace se confirma el email y se sirve el PDF (doble confirmación).
  * El token permite volver a descargar durante TOKEN_DIAS días.
  *
- * Esquema: { id, email, nombre, recurso, marketing, aceptaRGPD, consentimientoEn,
+ * Esquema: { id, email, nombre, recurso, origen, marketing, aceptaRGPD, consentimientoEn,
  *            token, confirmado, creadoEn, confirmadoEn, descargas }
  */
 'use strict';
@@ -53,7 +53,7 @@ const caducado = (r) => Date.now() - new Date(r.creadoEn).getTime() > TOKEN_DIAS
  * Registra una solicitud. Si el mismo email ya pidió el recurso y su enlace sigue vigente, lo reutiliza.
  * Devuelve { ok, message?, record? }.
  */
-function add({ email, nombre, recurso, marketing, aceptaRGPD }) {
+function add({ email, nombre, recurso, marketing, aceptaRGPD, origen }) {
   if (!RECURSOS[recurso]) return { ok: false, message: 'Recurso no disponible.' };
   const mail = String(email || '').trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) || mail.length > 254) return { ok: false, message: 'Email inválido.' };
@@ -75,6 +75,8 @@ function add({ email, nombre, recurso, marketing, aceptaRGPD }) {
     email: mail,
     nombre: String(nombre || '').trim().slice(0, 120),
     recurso,
+    // slug del artículo del blog de origen (vacío si llegó directo); solo se admite un slug válido
+    origen: /^[a-z0-9-]{1,100}$/.test(String(origen || '')) ? String(origen) : '',
     marketing: marketing === true,
     aceptaRGPD: true,
     consentimientoEn: ahora,
